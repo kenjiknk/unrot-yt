@@ -1,4 +1,4 @@
-# No Brainrot for YouTube
+# Unrot
 
 A browser extension that makes YouTube less addictive. Works in Firefox, Zen
 Browser and Chromium-based browsers.
@@ -17,7 +17,7 @@ Search, comments, playlists and live chat still work.
 ## Install
 
 **Firefox 141+ and Zen:** download the `.xpi` from the
-[latest release](https://github.com/kenjiknk/no-brainrot-youtube/releases/latest). In
+[latest release](https://github.com/kenjiknk/unrot/releases/latest). In
 `about:addons`, open the gear menu and choose **Install Add-on From File…**.
 
 **Chrome, Brave, Edge and other Chromium 134+ browsers:** download or clone this
@@ -37,8 +37,8 @@ If something hidden comes back after a YouTube update, fix its selector in the
 To package a version for signing:
 
 ```sh
-rm -f no-brainrot-youtube.xpi
-python3 -m zipfile -c no-brainrot-youtube.xpi manifest.json icons *.css *.js
+rm -f unrot.xpi
+python3 -m zipfile -c unrot.xpi manifest.json icons *.css *.js
 ```
 
 ## License

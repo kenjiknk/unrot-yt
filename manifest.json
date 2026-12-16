@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "No Brainrot for YouTube",
+  "name": "Unrot",
   "version": "0.5.1",
   "description": "A calmer YouTube: a pause before watching, and no feed, Shorts, suggestions or autoplay.",
   "minimum_chrome_version": "134",
