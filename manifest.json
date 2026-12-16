@@ -11,11 +11,12 @@
       "data_collection_permissions": { "required": ["none"] }
     }
   },
+  "permissions": ["storage"],
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],
-      "css": ["zen.css"],
-      "js": ["zen.js"],
+      "css": ["zen.css", "pause.css"],
+      "js": ["zen.js", "pause.js"],
       "run_at": "document_start"
     }
   ]
