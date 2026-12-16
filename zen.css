@@ -1,0 +1,30 @@
+/* Home feed: hidden so it never flashes before zen.js redirects. */
+ytd-browse[page-subtype="home"],
+
+/* Shorts: shelves, single items in lists, sidebar entries, channel tab. */
+ytd-rich-shelf-renderer[is-shorts],
+ytd-reel-shelf-renderer,
+grid-shelf-view-model:has(a[href^="/shorts/"]),
+ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+ytd-video-renderer:has(a[href^="/shorts/"]),
+ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+yt-lockup-view-model:has(a[href^="/shorts/"]),
+ytd-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+yt-tab-shape[tab-title="Shorts"],
+
+/* Suggestions on the video page, in any layout. Playlists and live chat live
+   outside these. */
+ytd-watch-flexy #related,
+ytd-watch-grid #related,
+ytd-watch-next-secondary-results-renderer,
+
+/* Suggestions inside the player: end screen, cards, fullscreen grid. */
+.ytp-endscreen-content,
+.ytp-fullscreen-grid,
+.ytp-ce-element,
+.ytp-ce-hide-button-container,
+.ytp-cards-teaser,
+.ytp-cards-button {
+  display: none !important;
+}
