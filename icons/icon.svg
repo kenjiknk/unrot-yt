@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28"/>
+  <!-- An enso: one brush stroke, thick where it starts and thin where it ends. -->
+  <path fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M106.7 46.8A46 46 0 1 1 76.7 19.8L75.6 23.6A38.5 38.5 0 1 0 95.5 51.3Z"/>
+  <path fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" d="M55 49v30l25-15Z"/>
+</svg>
