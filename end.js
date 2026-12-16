@@ -2,9 +2,12 @@
 
 const PLAYLIST_GRACE_MS = 5000;
 
+const COMMENT_BOXES =
+  '#contenteditable-root, ytm-app :is(textarea, [contenteditable="true"])';
+
 function hasUnsentComment() {
-  return [...document.querySelectorAll("#contenteditable-root")].some((box) =>
-    box.textContent.trim(),
+  return [...document.querySelectorAll(COMMENT_BOXES)].some((box) =>
+    (box.value ?? box.textContent).trim(),
   );
 }
 

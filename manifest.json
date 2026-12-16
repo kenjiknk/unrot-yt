@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Unrot YT",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "A calmer YouTube: a pause before watching, and no feed, Shorts, suggestions or autoplay.",
   "minimum_chrome_version": "134",
   "icons": {
@@ -15,6 +15,9 @@
       "id": "zen-youtube@local",
       "strict_min_version": "141.0",
       "data_collection_permissions": { "required": ["none"] }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
     }
   },
   "permissions": ["storage"],
@@ -30,6 +33,12 @@
       "all_frames": true,
       "css": ["black.css"],
       "js": ["black.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://m.youtube.com/*"],
+      "css": ["zen.css", "black.css", "dull.css", "mobile.css"],
+      "js": ["zen.js", "black.js", "end.js", "mobile.js"],
       "run_at": "document_start"
     }
   ]

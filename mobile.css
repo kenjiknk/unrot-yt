@@ -1,0 +1,209 @@
+/* Shorts: shelves, single items in lists, bottom tab, channel tab, filter. */
+shorts-page,
+ytm-reel-shelf-renderer,
+ytm-shorts-lockup-view-model,
+ytm-rich-section-renderer:has(a[href^="/shorts/"]),
+ytm-rich-item-renderer:has(a[href^="/shorts/"]),
+ytm-video-with-context-renderer:has(a[href^="/shorts/"]),
+ytm-compact-video-renderer:has(a[href^="/shorts/"]),
+ytm-pivot-bar-item-renderer:has(.pivot-shorts),
+chip-view-model:has([aria-label="Shorts"]),
+
+/* Suggestions below the video and at its end. */
+.related-items-container,
+ytm-watch [section-identifier="related-items"],
+.ytm-player-endscreen,
+ytm-endscreen-video-renderer,
+
+/* Results that play while you scroll. */
+ytm-video-preview,
+
+/* Home, as the house at the top does the same. */
+ytm-pivot-bar-item-renderer:has(.pivot-w2w),
+
+/* Voice search and the button that opens the YouTube app. */
+.mobile-topbar-header-voice-search-button,
+.ytSearchboxComponentVoiceSearchWrapper,
+ytm-button-renderer:has(> a[href^="intent:"]),
+
+/* Sponsored results and YouTube's own promotions. */
+ad-slot-renderer,
+ytm-companion-slot,
+ytm-promoted-video-renderer,
+ytm-promoted-sparkles-web-renderer,
+ytm-mealbar-promo-renderer,
+
+/* The glow around the player. */
+ytm-cinematic-container-renderer,
+#player-cinematics-container,
+
+[data-zen-hidden] {
+  display: none !important;
+}
+
+/* Next would be a suggestion, unless a playlist is open. */
+body:not(:has(ytm-playlist-engagement-panel)) .player-middle-controls-prev-next-button {
+  visibility: hidden !important;
+}
+
+/* View counts, found by label in English and Portuguese, along with the
+   separator before them. */
+:is(
+    [aria-label$=" view"],
+    [aria-label$=" views"],
+    [aria-label$=" watching"],
+    [aria-label$=" watching now"],
+    [aria-label$=" visualização"],
+    [aria-label$=" visualizações"],
+    [aria-label$=" assistindo"],
+    [aria-label$=" assistindo agora"]
+  ) {
+  .ytmBadgeAndBylineRendererItemByline:has(> &),
+  .ytmBadgeAndBylineRendererSeparator:has(+ .ytmBadgeAndBylineRendererItemByline > &),
+  .YtmCompactMediaItemStats:has(> &),
+  &.ytVideoSubtitleViewModelSubstring {
+    display: none !important;
+  }
+
+  .YtmCompactMediaItemStats:has(> &) + .YtmCompactMediaItemStats::before {
+    content: none !important;
+  }
+}
+
+/* An open playlist has the count and the date in a single text. */
+ytm-playlist-panel-video-renderer .YtmCompactMediaItemByline:nth-child(2) {
+  display: none !important;
+}
+
+/* Black surfaces. */
+html,
+#header-bar,
+.mobile-topbar-header-background,
+ytm-pivot-bar-renderer,
+.page-container > *,
+.ytmDrawerLayoutContainerDrawerLayout,
+.engagement-panel-section-list-background,
+.engagement-panel-container,
+.engagement-panel-section-list-header-wrapper,
+.engagement-panel-content-wrapper,
+.sign-in-header,
+ytm-sign-in-promo-with-background-renderer,
+ytm-promo,
+.ytSearchboxComponentSuggestionsContainer {
+  background: #000 !important;
+}
+
+/* Colours outside the video. These areas hold no fixed parts, which a filter
+   would move. */
+ytm-browse,
+ytm-search,
+ytm-watch,
+.engagement-panel-container {
+  filter: grayscale(1);
+}
+
+.ytProgressBarLineProgressBarPlayed,
+.ytProgressBarPlayheadProgressBarPlayheadDot {
+  background: #fff !important;
+}
+
+/* A house instead of the logo. */
+ytm-home-logo button {
+  display: grid !important;
+  place-items: center;
+  width: 48px;
+
+  & > * {
+    display: none !important;
+  }
+
+  &::before {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: #fff;
+    clip-path: path(
+      evenodd,
+      "M12 2.6 3 10v11h6.75v-6h4.5v6H21V10ZM12 4.55l7.5 6.15v8.8h-3.75v-6h-7.5v6H4.5v-8.8Z"
+    );
+  }
+}
+
+/* Rows with a small thumbnail instead of one wide card per screen. */
+ytm-media-item {
+  display: flex !important;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 0 0 0 12px !important;
+
+  & .media-item-thumbnail-container {
+    flex: none;
+    width: 160px !important;
+    height: 90px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  & ytm-thumbnail-cover {
+    width: 160px !important;
+    height: 90px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  & .media-item-details {
+    flex: 1;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  & .media-channel {
+    display: none !important;
+  }
+
+  & :is(.media-item-info, .media-item-metadata) {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+ytm-video-with-context-renderer {
+  margin-bottom: 16px !important;
+}
+
+:is(
+  .media-item-headline,
+  .YtmCompactMediaItemHeadline,
+  .YtmChannelFeaturedVideoRendererTitle,
+  .ytLockupMetadataViewModelTitle,
+  .ytVideoMetadataViewModelTitle
+) {
+  text-transform: lowercase;
+}
+
+/* The end of Subscriptions, and what it shows before signing in. */
+html[data-zen-full] ytm-continuation-item-renderer,
+ytm-rich-item-renderer:has([data-zen-hidden]) {
+  display: none !important;
+}
+
+html[data-zen-full] ytm-browse::after,
+ytm-app:not(:has(.pivot-subs)) ytm-browse:empty::after {
+  display: block;
+  padding: 24px 24px 64px;
+  color: #858585;
+  font-size: 16px;
+  text-align: center;
+}
+
+html[data-zen-full] ytm-browse::after {
+  content: "that's all for now";
+}
+
+ytm-app:not(:has(.pivot-subs)) ytm-browse:empty::after {
+  content: "sign in with the tab below to see your subscriptions";
+  padding-top: 35vh;
+}
