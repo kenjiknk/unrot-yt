@@ -16,7 +16,7 @@
     {
       "matches": ["https://www.youtube.com/*"],
       "css": ["zen.css", "pause.css"],
-      "js": ["zen.js", "pause.js"],
+      "js": ["zen.js", "pause.js", "end.js"],
       "run_at": "document_start"
     }
   ]
