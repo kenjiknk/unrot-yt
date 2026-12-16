@@ -21,5 +21,7 @@ function chooseDarkTheme() {
   return document.cookie.includes(`f6=${wanted.toString(16)}`);
 }
 
-// This page was already sent with light colours, so ask for it again.
-if (chooseDarkTheme() && window === window.top) location.reload();
+// This page was already sent with light colours, so ask for it again. Only once:
+// if something keeps putting the light theme back, this would never end.
+const isReload = performance.getEntriesByType("navigation")[0]?.type === "reload";
+if (chooseDarkTheme() && window === window.top && !isReload) location.reload();
