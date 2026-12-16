@@ -15,7 +15,7 @@
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],
-      "css": ["zen.css", "clean.css", "pause.css"],
+      "css": ["zen.css", "clean.css", "dull.css", "pause.css"],
       "js": ["zen.js", "pause.js", "end.js"],
       "run_at": "document_start"
     }

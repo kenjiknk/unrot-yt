@@ -1,0 +1,40 @@
+/* Moving previews on hover. */
+#video-preview,
+ytd-video-preview,
+#mouseover-overlay,
+animated-thumbnail-overlay-view-model,
+
+/* Notification count and the "new" dots in the sidebar. */
+ytd-notification-topbar-button-renderer .yt-spec-icon-badge-shape__badge,
+ytd-notification-topbar-button-renderer .ytSpecIconBadgeShapeBadge,
+ytd-guide-entry-renderer #newness-dot,
+
+/* View counts: search results, live streams, below the video. */
+#metadata-line > .inline-metadata-item:first-of-type:not(:last-of-type),
+ytd-video-renderer:has(.ytBadgeShapeLive) #metadata-line > .inline-metadata-item,
+ytd-watch-info-text #view-count,
+ytd-watch-info-text #info > span:first-child {
+  display: none !important;
+}
+
+/* The date comes second and no longer needs its "•". */
+#metadata-line > .inline-metadata-item:nth-of-type(2)::before {
+  content: none !important;
+}
+
+/* View counts in newer lists, found by label in English and Portuguese, along
+   with the icon before and the separator after. */
+.ytContentMetadataViewModelMetadataText:is(
+    [aria-label$=" view"],
+    [aria-label$=" views"],
+    [aria-label$=" watching"],
+    [aria-label$=" visualização"],
+    [aria-label$=" visualizações"],
+    [aria-label$=" assistindo"]
+  ) {
+  &,
+  & + .ytContentMetadataViewModelDelimiter,
+  .ytContentMetadataViewModelLeadingIcon:has(+ &) {
+    display: none !important;
+  }
+}
