@@ -44,3 +44,5 @@ python3 -m zipfile -c zen-youtube.xpi manifest.json icons *.css *.js
 ## License
 
 [MIT](LICENSE)
+
+Not affiliated with YouTube, Google, Mozilla or Zen Browser.
