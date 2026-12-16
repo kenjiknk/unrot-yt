@@ -11,6 +11,18 @@ function redirectTarget({ pathname }) {
   return id ? `/watch?v=${encodeURIComponent(id)}` : SUBSCRIPTIONS;
 }
 
+/** The video and the chosen playlist that the address points to, or null. */
+function currentPage() {
+  const params = new URLSearchParams(location.search);
+  const [, section, id] = location.pathname.split("/");
+  const video =
+    section === "watch" ? params.get("v") : section === "live" ? id : null;
+  const list = params.get("list");
+  // Lists starting with RD are Mixes: endless and automatic, so not a choice.
+  const playlist = video && list && !list.startsWith("RD") ? list : null;
+  return { video, playlist };
+}
+
 function redirect() {
   const target = redirectTarget(location);
   // replace() keeps the skipped page out of history, so Back still works.

@@ -18,17 +18,6 @@ function saveVisit(visit) {
   });
 }
 
-function currentPage() {
-  const params = new URLSearchParams(location.search);
-  const [, section, id] = location.pathname.split("/");
-  const video =
-    section === "watch" ? params.get("v") : section === "live" ? id : null;
-  const list = params.get("list");
-  // Lists starting with RD are Mixes: endless and automatic, so not a choice.
-  const playlist = video && list && !list.startsWith("RD") ? list : null;
-  return { video, playlist };
-}
-
 /** "entry", "video", or null when the page may be used right away. */
 function pauseNeeded(visit, { video, playlist }) {
   if (!visit || Date.now() - visit.lastActive > VISIT_GAP_MS) return "entry";
