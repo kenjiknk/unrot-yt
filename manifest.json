@@ -15,8 +15,15 @@
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],
-      "css": ["zen.css", "clean.css", "dull.css", "pause.css"],
-      "js": ["zen.js", "pause.js", "end.js"],
+      "css": ["zen.css", "black.css", "clean.css", "dull.css", "pause.css"],
+      "js": ["zen.js", "black.js", "pause.js", "end.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/live_chat*"],
+      "all_frames": true,
+      "css": ["black.css"],
+      "js": ["black.js"],
       "run_at": "document_start"
     }
   ]

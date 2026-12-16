@@ -1,0 +1,99 @@
+/* Black and white everywhere except inside the video. */
+html[dark] {
+  color-scheme: dark;
+  background: #000 !important;
+
+  /* Surfaces */
+  --yt-sys-color-baseline--base-background: #000 !important;
+  --yt-sys-color-baseline--raised-background: #000 !important;
+  --yt-sys-color-baseline--surface-container: #000 !important;
+  --yt-sys-color-baseline--menu-background: #111 !important;
+  --yt-spec-base-background: #000 !important;
+  --yt-spec-raised-background: #000 !important;
+  --yt-spec-menu-background: #111 !important;
+  --yt-spec-general-background-a: #000 !important;
+  --yt-spec-general-background-b: #000 !important;
+  --yt-spec-general-background-c: #000 !important;
+  --yt-spec-brand-background-solid: #000 !important;
+  --yt-spec-brand-background-primary: #000 !important;
+
+  /* Links, live badges, progress and other accents */
+  --yt-sys-color-baseline--call-to-action: #fff !important;
+  --yt-sys-color-baseline--call-to-action-hover: #ccc !important;
+  --yt-sys-color-baseline--overlay-call-to-action: #fff !important;
+  --yt-sys-color-baseline--red-indicator: #fff !important;
+  --yt-sys-color-baseline--static-brand-red: #fff !important;
+  --yt-sys-color-baseline--brand-red-contrast: #fff !important;
+  --yt-sys-color-baseline--overlay-background-brand: #000 !important;
+  --yt-spec-call-to-action: #fff !important;
+  --yt-spec-themed-blue: #fff !important;
+  --yt-spec-static-brand-red: #fff !important;
+  --yt-spec-brand-icon-active: #fff !important;
+  --yt-spec-red-indicator: #fff !important;
+}
+
+html[dark]
+  :is(
+    body,
+    ytd-app,
+    #masthead,
+    #background.ytd-masthead,
+    #guide-content,
+    #contentContainer.tp-yt-app-drawer,
+    ytd-playlist-panel-renderer .header,
+    ytd-playlist-panel-renderer #items,
+    ytd-watch-metadata #description,
+    tp-yt-app-header,
+    tp-yt-app-toolbar,
+    yt-live-chat-renderer,
+    yt-live-chat-header-renderer,
+    yt-live-chat-message-input-renderer,
+    yt-live-chat-viewer-engagement-message-renderer
+  ):not(button, button *, a, a *, img) {
+  background: #000 !important;
+}
+
+/* Blue buttons and links that don't follow the colours above. */
+.ytSpecButtonShapeNextCallToAction,
+.ytAttributedStringLinkCallToActionColor {
+  color: #fff !important;
+}
+
+.ytSpecButtonShapeNextCallToAction.ytSpecButtonShapeNextFilled {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+/* Card highlights take their tint from the thumbnail. */
+yt-touch-feedback-shape,
+.ytLightTouchFeedbackShapeHoverOverlay {
+  filter: grayscale(1);
+}
+
+/* Thumbnails, avatars, banners. The player keeps its colours. */
+img:not(#movie_player *, .html5-video-player *) {
+  filter: grayscale(1) !important;
+}
+
+/* Cards, badges, emoji and chat names have colours of their own. These areas
+   never hold a playing video; channel pages can, so they are checked for one. */
+ytd-search,
+ytd-watch-flexy #below,
+ytd-playlist-panel-renderer,
+ytd-two-column-browse-results-renderer:not(:has(.html5-video-player)),
+yt-live-chat-app {
+  filter: grayscale(1);
+}
+
+/* The glow around the player. */
+#cinematics,
+#cinematic-container {
+  display: none !important;
+}
+
+/* The player's progress bar. */
+.ytp-play-progress,
+.ytp-scrubber-button,
+.ytp-swatch-background-color {
+  background: #fff !important;
+}
