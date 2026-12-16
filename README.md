@@ -1,10 +1,10 @@
 # Unrot YT
 
-A browser extension that makes YouTube less addictive. Works in Firefox, Zen
-Browser and Chromium-based browsers.
+A browser extension that makes YouTube less addictive. Works in Firefox (also on
+Android), Zen Browser and Chromium-based browsers.
 
 - **Pauses:** asks what you came to watch before YouTube opens, and waits a few
-  seconds before each further video.
+  seconds before each further video. Not on the mobile site.
 - **Stopping points:** Subscriptions replaces the home feed and ends at 30 videos.
   There is no autoplay, and a finished video takes you back to Subscriptions.
 - **No bait:** no Shorts, suggestions, sponsored results, view counts or
@@ -19,6 +19,11 @@ Search, comments, playlists and live chat still work.
 **Firefox 141+ and Zen:** download the `.xpi` from the
 [latest release](https://github.com/kenjiknk/unrot-yt/releases/latest). In
 `about:addons`, open the gear menu and choose **Install Add-on From File…**.
+
+**Firefox for Android 142+:** download the same `.xpi` on the phone. In **Settings >
+About Firefox**, tap the logo until the debug menu is on. Back in **Settings**,
+choose **Install extension from file** and pick the file. Turn off the YouTube app,
+or links will open there.
 
 **Chrome, Brave, Edge and other Chromium 134+ browsers:** download or clone this
 repository. In `chrome://extensions`, turn on **Developer mode**, choose **Load
