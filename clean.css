@@ -1,0 +1,181 @@
+/* Top bar: menu, home, search, notifications, account. */
+ytd-masthead {
+  & #voice-search-button,
+  & #country-code,
+  & ytd-topbar-logo-renderer #logo > *,
+  /* Create has no stable name, but always comes before the bell. */
+  & #buttons > :has(~ ytd-notification-topbar-button-renderer) {
+    display: none !important;
+  }
+
+  & ytd-topbar-logo-renderer a#logo {
+    display: grid !important;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  & ytd-topbar-logo-renderer a#logo::before {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: #fff;
+    clip-path: path(
+      evenodd,
+      "M12 2.6 3 10v11h6.75v-6h4.5v6H21V10ZM12 4.55l7.5 6.15v8.8h-3.75v-6h-7.5v6H4.5v-8.8Z"
+    );
+  }
+
+  & yt-searchbox {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  & .ytSearchboxComponentInputContainer {
+    border: 1px solid #333;
+    border-radius: 20px;
+  }
+
+  & .ytSearchboxComponentInputContainer:focus-within {
+    border-color: #fff;
+  }
+
+  & .ytSearchboxComponentInputBox {
+    margin: 0 !important;
+    padding: 0 4px 0 16px !important;
+  }
+
+  & :is(.ytSearchboxComponentInputBox, .ytSearchboxComponentSearchButton) {
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  & .ytSearchboxComponentSuggestionsContainer {
+    border: 1px solid #333;
+    background: #000 !important;
+    box-shadow: none;
+  }
+}
+
+/* Smaller cards, as many per row as fit. */
+ytd-rich-grid-renderer > #contents {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 28px 16px;
+
+  & > ytd-rich-item-renderer {
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  & > :not(ytd-rich-item-renderer),
+  &::after {
+    grid-column: 1 / -1;
+  }
+}
+
+ytd-search ytd-video-renderer ytd-thumbnail {
+  flex: none !important;
+  width: 246px !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+:is(.ytLockupMetadataViewModelTitle, ytd-video-renderer #video-title) {
+  font-size: 14px !important;
+  line-height: 20px !important;
+}
+
+:is(
+  .ytLockupMetadataViewModelTitle,
+  #video-title,
+  ytd-watch-metadata h1,
+  .ytp-title-link
+) {
+  text-transform: lowercase;
+}
+
+/* Subscriptions: the latest 30 videos. Loading stops at 60, not 30, because
+   Shorts are loaded too and don't count. */
+ytd-browse[page-subtype="subscriptions"] ytd-rich-grid-renderer > #contents {
+  & > :nth-child(n + 31 of ytd-rich-item-renderer:not(:has(a[href^="/shorts/"]))),
+  /* Shelves such as "Most relevant". */
+  & > ytd-rich-section-renderer:has(ytd-rich-shelf-renderer),
+  &:has(> :nth-child(60 of ytd-rich-item-renderer)) > ytd-continuation-item-renderer {
+    display: none !important;
+  }
+
+  &:has(> :nth-child(60 of ytd-rich-item-renderer))::after,
+  &:has(> ytd-rich-item-renderer):not(:has(> ytd-continuation-item-renderer))::after {
+    content: "that's all for now";
+    padding: 24px 0 64px;
+    color: #858585;
+    font-size: 16px;
+    text-align: center;
+  }
+}
+
+/* Sidebar: Subscriptions, Playlists, Watch Later and History only. */
+:is(
+    ytd-guide-entry-renderer,
+    ytd-guide-collapsible-entry-renderer,
+    ytd-guide-section-renderer
+  ):not(
+    :has(
+      a:is(
+        [href="/feed/subscriptions"],
+        [href="/feed/playlists"],
+        [href^="/playlist?list=WL"],
+        [href="/feed/history"]
+      )
+    )
+  ),
+ytd-mini-guide-entry-renderer:not(
+    :has(a:is([href="/feed/subscriptions"], [href="/feed/you"], [href="/feed/history"]))
+  ),
+ytd-guide-renderer #footer {
+  display: none !important;
+}
+
+/* Watch Later can sit behind "Show more", which is hidden above. */
+ytd-guide-collapsible-entry-renderer #expanded {
+  display: block !important;
+}
+
+/* Sponsored results and banners, YouTube's own promotions, shop and ticket
+   boxes, the Shorts filter. */
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+#masthead-ad,
+yt-mealbar-promo-renderer,
+tp-yt-paper-dialog:has(> yt-mealbar-promo-renderer),
+#player-ads,
+ytd-merch-shelf-renderer,
+.ytp-suggested-action:has(.ytp-featured-product-container),
+ytd-watch-flexy #ticket-shelf,
+ytd-watch-flexy #shopping-timely-shelf,
+[data-zen-hidden] {
+  display: none !important;
+}
+
+/* Centre the video when nothing (playlist, chat, transcript) is beside it. */
+ytd-watch-flexy[is-two-columns_]:not(
+    :has(
+      #secondary
+        :is(
+          #playlist:not([hidden]),
+          ytd-live-chat-frame:not([hidden]),
+          [visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]
+        )
+    )
+  ) {
+  & #secondary {
+    display: none !important;
+  }
+
+  & #primary {
+    flex: 0 1 calc(100% - var(--ytd-watch-flexy-sidebar-width) - 32px) !important;
+  }
+}
