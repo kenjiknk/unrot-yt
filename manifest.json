@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Unrot YT",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "A calmer YouTube: a pause before watching, and no feed, Shorts, suggestions or autoplay.",
   "minimum_chrome_version": "134",
   "icons": {
