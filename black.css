@@ -101,7 +101,11 @@ yt-live-chat-app {
   display: none !important;
 }
 
-/* The player's progress bar. */
+/* The player's big play button and progress bar. */
+.ytp-large-play-button {
+  filter: grayscale(1);
+}
+
 .ytp-play-progress,
 .ytp-scrubber-button,
 .ytp-swatch-background-color {
