@@ -76,11 +76,21 @@ img:not(#movie_player *, .html5-video-player *) {
 }
 
 /* Cards, badges, emoji and chat names have colours of their own. These areas
-   never hold a playing video; channel pages can, so they are checked for one. */
+   never hold a playing video; channel pages can, so they are checked for one.
+   A filter also unpins the bar of filters at the top of some lists, so those get
+   it on the list alone. */
 ytd-search,
 ytd-watch-flexy #below,
 ytd-playlist-panel-renderer,
-ytd-two-column-browse-results-renderer:not(:has(.html5-video-player)),
+ytd-two-column-browse-results-renderer:not(
+    :has(
+      .html5-video-player,
+      #chips-wrapper,
+      ytd-item-section-renderer[use-chip-bar-view-model-header]
+    )
+  ),
+ytd-rich-grid-renderer > #contents,
+ytd-item-section-renderer[use-chip-bar-view-model-header] > #contents,
 yt-live-chat-app {
   filter: grayscale(1);
 }

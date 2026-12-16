@@ -93,9 +93,10 @@ ytm-promo,
   background: #000 !important;
 }
 
-/* Colours outside the video. These areas hold no fixed parts, which a filter
-   would move. */
-ytm-browse,
+/* Colours outside the video. A filter unpins the fixed parts inside it, so lists
+   with a bar of filters at the top get it on their items. */
+ytm-browse:not(:has(ytm-feed-filter-chip-bar-renderer)),
+ytm-browse :is(ytm-rich-item-renderer, ytm-rich-section-renderer, ytm-item-section-renderer),
 ytm-search,
 ytm-watch,
 .engagement-panel-container {
