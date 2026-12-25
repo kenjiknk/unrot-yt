@@ -48,6 +48,6 @@ python3 -m zipfile -c unrot-yt.xpi manifest.json icons *.css *.js
 
 ## License
 
-[MIT](LICENSE)
+[GPL-3.0-or-later](LICENSE). Versions up to 0.6.1 were released under the MIT license.
 
 Not affiliated with YouTube, Google, Mozilla or Zen Browser.
