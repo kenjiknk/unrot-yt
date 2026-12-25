@@ -3,6 +3,12 @@
 A browser extension that makes YouTube less addictive. Works in Firefox (also on
 Android), Zen Browser and Chromium-based browsers.
 
+| Before | After |
+|---|---|
+| ![YouTube search results as they normally look](docs/before.jpg) | ![The same search with Unrot YT: black and white, small thumbnails, no view counts](docs/after.jpg) |
+
+## What it does
+
 - **Pauses:** asks what you came to watch before YouTube opens, and waits a few
   seconds before each further video. Not on the mobile site.
 - **Stopping points:** Subscriptions replaces the home feed and ends at 30 videos.
@@ -13,6 +19,11 @@ Android), Zen Browser and Chromium-based browsers.
   lower-case titles.
 
 Search, comments, playlists and live chat still work.
+
+![The pause: a black page asking "what did you come to watch?", with leave and continue](docs/pause.png)
+
+It asks for one permission, storage, to remember the current visit. Nothing leaves
+the browser.
 
 ## Install
 
